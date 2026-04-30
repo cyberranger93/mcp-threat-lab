@@ -35,10 +35,14 @@ npm install
 npm run build
 ```
 
-After npm publication:
-
 ```bash
 npm install -g @cyberranger/mcp-threat-lab
+```
+
+Or run without installing:
+
+```bash
+npm exec --package=@cyberranger/mcp-threat-lab -- mcp-threat-lab --help
 ```
 
 ## Quick Start
@@ -123,6 +127,7 @@ npm run dev -- list
 
 - [Threat Model](docs/threat-model.md)
 - [Launch Playbook](docs/launch-playbook.md)
+- [NPM Publish](docs/npm-publish.md)
 
 ## Safety
 
