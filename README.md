@@ -1,5 +1,6 @@
 # MCP Threat Lab
 
+[![CI](https://github.com/cyberranger93/mcp-threat-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/cyberranger93/mcp-threat-lab/actions/workflows/ci.yml)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20.11-339933.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
