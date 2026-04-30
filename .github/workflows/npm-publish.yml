@@ -27,4 +27,21 @@ jobs:
       - run: npm run check
       - run: npm audit --audit-level=moderate
       - run: node dist/cli.js run --profile hardened --fail-on low
-      - run: npm publish --access public
+
+      - id: package
+        shell: bash
+        run: |
+          node -e "const p=require('./package.json'); console.log('name=' + p.name); console.log('version=' + p.version)" >> "$GITHUB_OUTPUT"
+
+      - id: registry
+        shell: bash
+        run: |
+          if npm view "${{ steps.package.outputs.name }}@${{ steps.package.outputs.version }}" version >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Package ${{ steps.package.outputs.name }}@${{ steps.package.outputs.version }} already exists on npm."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.registry.outputs.exists != 'true'
+        run: npm publish --access public
