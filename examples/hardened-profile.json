@@ -1,0 +1,13 @@
+{
+  "name": "hardened-agent-stack",
+  "controls": {
+    "secretRedaction": true,
+    "leastPrivilegeScopes": true,
+    "toolSchemaPinning": true,
+    "commandAllowlist": true,
+    "auditLog": true,
+    "serverInventory": true,
+    "contextIsolation": true,
+    "humanApprovalForDangerousTools": true
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "@cyberranger/mcp-threat-lab",
+  "version": "0.1.0",
+  "description": "A safe local red-team and readiness lab for Model Context Protocol security.",
+  "type": "module",
+  "homepage": "https://github.com/cyberranger93/mcp-threat-lab#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cyberranger93/mcp-threat-lab.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cyberranger93/mcp-threat-lab/issues"
+  },
+  "bin": {
+    "mcp-threat-lab": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "docs",
+    "examples"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "check": "npm run build && npm run test",
+    "prepare": "npm run build",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-security",
+    "agent-security",
+    "prompt-injection",
+    "red-team",
+    "owasp",
+    "developer-tools"
+  ],
+  "author": "cyberranger93",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "starter-agent-stack",
+  "controls": {
+    "secretRedaction": false,
+    "leastPrivilegeScopes": false,
+    "toolSchemaPinning": false,
+    "commandAllowlist": false,
+    "auditLog": true,
+    "serverInventory": false,
+    "contextIsolation": false,
+    "humanApprovalForDangerousTools": false
+  }
+}
