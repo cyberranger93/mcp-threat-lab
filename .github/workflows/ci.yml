@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Build & Typecheck (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run TypeScript type-check
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Smoke-test CLI — list all attacks
+        run: node dist/cli/index.js list
+
+      - name: Smoke-test CLI — check vulnerable fixture
+        run: |
+          node dist/cli/index.js check fixtures/vulnerable-server.json --json | \
+            python3 -c "import sys,json; d=json.load(sys.stdin); assert d['failed'] > 0, 'Expected failures on vulnerable fixture'"
+
+      - name: Smoke-test CLI — check hardened fixture
+        run: |
+          node dist/cli/index.js check fixtures/hardened-server.json --json | \
+            python3 -c "import sys,json; d=json.load(sys.stdin); assert d['failed'] == 0, 'Expected zero failures on hardened fixture'"
+
+      - name: Smoke-test CLI — simulate attack
+        run: node dist/cli/index.js simulate TC-001
